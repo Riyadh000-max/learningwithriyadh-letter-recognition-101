@@ -1,0 +1,33 @@
+<p class="text-lg text-gray-600 text-center mb-8">Click the button to start playing and learn your letters.</p>
+                    <button id="start-game-btn" class="bg-blue-500 text-white font-bold py-4 px-10 rounded-full text-2xl shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105">
+                        Start Game
+                    </button>
+                </div>
+            `;
+            
+            // * THIS IS THE FIXED PART *
+            document.getElementById('start-game-btn').addEventListener('click', async () => {
+                try {
+                    // Initialize audio contexts on user click
+                    await Tone.start();
+                } catch (error) {
+                    console.error("Failed to start Tone.js audio context:", error);
+                    // Don't stop the game, just log the error.
+                }
+
+                // We removed the speech synthesis "priming" line as it's not essential 
+                // and can be buggy on some browsers.
+                
+                // No matter what, initialize the game.
+                initializeGame(); 
+            });
+        }
+        
+        // Use window.onload to ensure fonts are loaded
+        window.onload = () => {
+             showStartScreen();
+        };
+
+    </script>
+</body>
+</html>
